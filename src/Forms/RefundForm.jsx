@@ -3,6 +3,7 @@ import * as React from "react";
 import Button from "../components/Button/Button.jsx";
 import Icon from "../components/Icon/Icon.jsx";
 import Group from "../components/Group/Group.jsx";
+import Link from "../components/Link/Link.jsx";
 import Section from "../components/Section/Section.jsx";
 import Text from "../components/Text/Text.jsx";
 import TextInput from "../components/TextInput/TextInput.jsx";
@@ -13,9 +14,22 @@ class RefundForm extends React.Component {
       <>
         <Group direction="column" spacing={0}>
           <Section position="first">
-            <Text size={16} color="dark">
-              Card-present refund
-            </Text>
+            <Group direction="column" spacing={8}>
+              <Text size={16} color="dark">
+                Interac in-person refund
+              </Text>
+              <Text size={12} color="lightGrey">
+                In-person refunds are only supported for Interac payments in
+                Canada. To refund other card-present payments, use the{" "}
+                <Link
+                  size={12}
+                  href="https://docs.stripe.com/api/refunds/create"
+                  text="Refunds API"
+                  newWindow
+                />
+                .
+              </Text>
+            </Group>
           </Section>
           <Section position="last">
             <Group direction="column">
@@ -58,7 +72,7 @@ class RefundForm extends React.Component {
                 <Group direction="row">
                   <Icon icon="list" />
                   <Text color="blue" size={14}>
-                    Process refund
+                    Process Interac refund
                   </Text>
                 </Group>
               </Button>
